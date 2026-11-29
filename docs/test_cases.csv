@@ -1,0 +1,24 @@
+TC ID,Requirement ID,Module,Type,Scenario,Steps (summary),Expected Result,Priority,Automated,Automation file
+TC-UI-01,REQ-01,Todo UI,Functional,Add multiple todos,Type text and press Enter three times,3 items listed,High,Yes,tests/ui/todo.spec.js
+TC-UI-02,REQ-02,Todo UI,Functional,Mark todos complete,Tick checkbox on two items,Items marked completed,High,Yes,tests/ui/todo.spec.js
+TC-UI-03,REQ-03,Todo UI,Functional,Filter Active / Completed / All,Click each filter link,Only matching items shown,High,Yes,tests/ui/todo.spec.js
+TC-UI-04,REQ-04,Todo UI,Functional,Clear completed,Click Clear completed then All,Only active item remains,Medium,Yes,tests/ui/todo.spec.js
+TC-UI-05,REQ-05,Todo UI,Functional,Delete a todo,Hover item and click delete,Item removed,Medium,Yes,tests/ui/todo.spec.js
+TC-UI-06,REQ-06,Todo UI,Functional,Items-left counter,Add 2 todos then complete 1,Counter shows 2 then 1 items left,Medium,Yes,tests/ui/todo.spec.js
+TC-UI-07,REQ-01,Todo UI,Negative,Empty input,Press Enter with empty field,No todo created,Medium,Yes,tests/ui/todo.spec.js
+TC-UI-08,REQ-01,Todo UI,Boundary,Very long text (200 chars),Add 200-character todo,Todo accepted and displayed,Low,Yes,tests/ui/todo.spec.js
+TC-UI-09,REQ-07,Todo UI,Functional,Persistence after reload,Add todo then reload page,Todo still present,Medium,Yes,tests/ui/todo.spec.js
+TC-API-01,REQ-10,Posts API,Functional,GET list,GET /posts,200 and 100 records JSON,High,Yes,tests/api/posts.api.spec.js
+TC-API-02,REQ-11,Posts API,Functional,Response schema,GET /posts/1,Fields userId/id/title/body with correct types,High,Yes,tests/api/posts.api.spec.js
+TC-API-03,REQ-12,Posts API,Negative,Non-existent record,GET /posts/99999,404,High,Yes,tests/api/posts.api.spec.js
+TC-API-04,REQ-13,Posts API,Functional,Filter by userId,GET /posts?userId=1,Only userId=1 posts returned,Medium,Yes,tests/api/posts.api.spec.js
+TC-API-05,REQ-14,Posts API,Functional,Create resource,POST /posts with JSON body,201 and payload echoed with id,High,Yes,tests/api/posts.api.spec.js
+TC-API-06,REQ-15,Posts API,Performance,Response time,GET /posts/1 and measure,Under 3 seconds,Low,Yes,tests/api/posts.api.spec.js
+TC-DQ-01,REQ-20,ETL Orders,Data quality,Completeness (missing rows),Compare source vs target order_id,No missing orders,High,Yes,data_validation/run_checks.py
+TC-DQ-02,REQ-21,ETL Orders,Data quality,Uniqueness,Group target by order_id,No duplicates,High,Yes,data_validation/run_checks.py
+TC-DQ-03,REQ-22,ETL Orders,Data quality,Accuracy of amount,Join source/target on order_id,Amounts match,High,Yes,data_validation/run_checks.py
+TC-DQ-04,REQ-23,ETL Orders,Data quality,Mandatory fields,Check NULL customer_id,No NULLs,High,Yes,data_validation/run_checks.py
+TC-DQ-05,REQ-24,ETL Orders,Data quality,Valid status values,Check status in allowed list,Only PENDING/SHIPPED/CANCELLED,Medium,Yes,data_validation/run_checks.py
+TC-DQ-06,REQ-25,ETL Orders,Reconciliation,Row count and total amount,Compare counts and SUM(amount),Source equals target,High,Yes,data_validation/run_checks.py
+TC-MAN-01,REQ-30,Todo UI,Exploratory,Keyboard and edit behaviour,Double-click item to edit; press Esc,Edit cancelled without change,Low,No,Manual
+TC-MAN-02,REQ-31,Todo UI,Usability,Layout on mobile width,Resize browser to 375px,No overlap or cut-off text,Low,No,Manual

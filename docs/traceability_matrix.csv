@@ -1,0 +1,22 @@
+Requirement ID,Requirement,Test Case IDs,Coverage
+REQ-01,User can add a todo (incl. empty and long input),"TC-UI-01, TC-UI-07, TC-UI-08",Covered
+REQ-02,User can mark a todo complete,TC-UI-02,Covered
+REQ-03,User can filter All / Active / Completed,TC-UI-03,Covered
+REQ-04,User can clear completed todos,TC-UI-04,Covered
+REQ-05,User can delete a todo,TC-UI-05,Covered
+REQ-06,App shows items-left counter,TC-UI-06,Covered
+REQ-07,Todos persist after reload,TC-UI-09,Covered
+REQ-10,API returns list of posts,TC-API-01,Covered
+REQ-11,API response matches schema,TC-API-02,Covered
+REQ-12,API returns 404 for unknown id,TC-API-03,Covered
+REQ-13,API supports filter by userId,TC-API-04,Covered
+REQ-14,API creates a post,TC-API-05,Covered
+REQ-15,API responds within 3s,TC-API-06,Covered
+REQ-20,All source orders are loaded to target,TC-DQ-01,Covered
+REQ-21,No duplicate orders in target,TC-DQ-02,Covered
+REQ-22,Order amounts are accurate,TC-DQ-03,Covered
+REQ-23,Mandatory fields are populated,TC-DQ-04,Covered
+REQ-24,Status values are valid,TC-DQ-05,Covered
+REQ-25,Row count and total reconcile,TC-DQ-06,Covered
+REQ-30,Edit behaviour works as expected,TC-MAN-01,Manual only
+REQ-31,Layout usable on mobile width,TC-MAN-02,Manual only

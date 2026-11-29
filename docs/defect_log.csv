@@ -1,0 +1,6 @@
+Defect ID,Title,Severity,Priority,Status,Test Case,Steps to Reproduce,Expected,Actual,Business Impact
+DEF-01,Order missing in target after load,High,High,Open,TC-DQ-01,"Run run_checks.py; compare source and target order_id",All 10 source orders present in target,Order 5 (CANCELLED) not loaded,Revenue and cancellation reports under-count orders
+DEF-02,Duplicate order loaded in target,High,High,Open,TC-DQ-02,"Run run_checks.py; check DQ-03",order_id unique in target,Order 3 appears twice,Double counting inflates totals and customer metrics
+DEF-03,Amount mismatch between source and target,Critical,High,Open,TC-DQ-03,"Run run_checks.py; check DQ-04",Order 7 amount = 199.99,Target shows 119.99,Incorrect financial reporting (80.00 difference)
+DEF-04,NULL customer_id in target,Medium,Medium,Open,TC-DQ-04,"Run run_checks.py; check DQ-05",customer_id populated for every order,Order 9 has NULL customer_id,Order cannot be linked to a customer in dashboards
+DEF-05,Invalid status value in target,Medium,Medium,Open,TC-DQ-05,"Run run_checks.py; check DQ-06",Status in PENDING/SHIPPED/CANCELLED,Order 10 status = UNKNOWN,Status filters in reports exclude the order
